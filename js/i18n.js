@@ -18,6 +18,8 @@ const STRINGS = {
     "profile.titleCreate": "Créer ton profil",
     "profile.titleEdit": "Modifier ton profil",
     "profile.hint": "Pseudo + symbole uniquement (formes et couleurs prédéfinies).",
+    "profile.language": "Langue",
+    "profile.languageAria": "Choisir la langue",
     "profile.nickname": "Pseudo",
     "profile.placeholder": "Ex. Arnaud",
     "profile.shape": "Forme",
@@ -576,6 +578,8 @@ const STRINGS = {
     "profile.titleCreate": "Create your profile",
     "profile.titleEdit": "Edit your profile",
     "profile.hint": "Nickname + symbol only (preset shapes and colors).",
+    "profile.language": "Language",
+    "profile.languageAria": "Choose language",
     "profile.nickname": "Nickname",
     "profile.placeholder": "e.g. Alex",
     "profile.shape": "Shape",
@@ -1119,13 +1123,13 @@ const STRINGS = {
   de: DE_STRINGS,
 };
 
-let currentLang = "fr";
+let currentLang = "en";
 const langListeners = new Set();
 
 function normalizeLang(lang) {
-  if (lang === "en") return "en";
+  if (lang === "fr") return "fr";
   if (lang === "de") return "de";
-  return "fr";
+  return "en";
 }
 
 export function getLang() {
@@ -1220,9 +1224,9 @@ export function setLang(lang) {
 export function initI18n() {
   try {
     const saved = localStorage.getItem(LANG_KEY);
-    if (saved) currentLang = normalizeLang(saved);
+    currentLang = saved ? normalizeLang(saved) : "en";
   } catch {
-    currentLang = "fr";
+    currentLang = "en";
   }
   applyStaticI18n();
   updateLangSwitcher();

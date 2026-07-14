@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
@@ -31,26 +31,41 @@
     </header>
 
     <div id="screen-profile" class="screen">
-      <h2 class="screen-title" data-i18n="profile.titleCreate">Créer ton profil</h2>
-      <p class="hint" data-i18n="profile.hint">Pseudo + symbole uniquement (formes et couleurs prédéfinies).</p>
+      <h2 class="screen-title" data-i18n="profile.titleCreate">Create your profile</h2>
+      <p class="hint" data-i18n="profile.hint">Nickname + symbol only (preset shapes and colors).</p>
       <div class="form card profile-form">
-        <label for="profile-name" data-i18n="profile.nickname">Pseudo</label>
-        <input type="text" id="profile-name" maxlength="12" data-i18n-placeholder="profile.placeholder" placeholder="Ex. Arnaud" autocomplete="nickname" />
-        <p class="field-label" data-i18n="profile.shape">Forme</p>
-        <div id="avatar-shape-picker" class="avatar-picker" role="listbox" data-i18n-aria="profile.shapeAria" aria-label="Forme du symbole"></div>
-        <p class="field-label" data-i18n="profile.color">Couleur</p>
-        <div id="avatar-color-picker" class="avatar-picker avatar-picker-colors" role="listbox" data-i18n-aria="profile.colorAria" aria-label="Couleur du symbole"></div>
+        <p class="field-label" data-i18n="profile.language">Language</p>
+        <div id="profile-lang-picker" class="lang-picker profile-lang-picker" role="listbox" data-i18n-aria="profile.languageAria" aria-label="Choose language">
+          <button type="button" class="lang-picker-option is-active" data-lang="en" role="option" aria-selected="true">
+            <span class="lang-picker-code">EN</span>
+            <span class="lang-picker-name" data-i18n="lang.english">English</span>
+          </button>
+          <button type="button" class="lang-picker-option" data-lang="fr" role="option">
+            <span class="lang-picker-code">FR</span>
+            <span class="lang-picker-name" data-i18n="lang.french">French</span>
+          </button>
+          <button type="button" class="lang-picker-option" data-lang="de" role="option">
+            <span class="lang-picker-code">DE</span>
+            <span class="lang-picker-name" data-i18n="lang.german">German</span>
+          </button>
+        </div>
+        <label for="profile-name" data-i18n="profile.nickname">Nickname</label>
+        <input type="text" id="profile-name" maxlength="12" data-i18n-placeholder="profile.placeholder" placeholder="e.g. Alex" autocomplete="nickname" />
+        <p class="field-label" data-i18n="profile.shape">Shape</p>
+        <div id="avatar-shape-picker" class="avatar-picker" role="listbox" data-i18n-aria="profile.shapeAria" aria-label="Symbol shape"></div>
+        <p class="field-label" data-i18n="profile.color">Color</p>
+        <div id="avatar-color-picker" class="avatar-picker avatar-picker-colors" role="listbox" data-i18n-aria="profile.colorAria" aria-label="Symbol color"></div>
         <div class="profile-preview card">
           <div id="profile-preview-avatar" class="profile-preview-avatar"></div>
-          <p id="profile-preview-name" class="profile-preview-name" data-i18n="profile.defaultName">Joueur</p>
+          <p id="profile-preview-name" class="profile-preview-name" data-i18n="profile.defaultName">Player</p>
         </div>
-        <button type="button" id="btn-profile-save" class="btn primary btn-large" data-i18n="profile.save">C'est parti !</button>
+        <button type="button" id="btn-profile-save" class="btn primary btn-large" data-i18n="profile.save">Let's go!</button>
       </div>
     </div>
 
     <div id="screen-menu" class="screen">
       <div class="menu-player-wrap">
-        <button type="button" id="btn-lang-toggle" class="btn btn-lang-toggle secondary btn-icon" aria-label="Langue" title="Langue">FR</button>
+        <button type="button" id="btn-lang-toggle" class="btn btn-lang-toggle secondary btn-icon" aria-label="Language" title="Language">EN</button>
         <button type="button" id="btn-reset-progress" class="btn btn-reset-progress secondary btn-icon" data-i18n-aria="menu.resetAria" data-i18n-title="menu.reset" aria-label="Réinitialiser la progression" title="Réinitialiser la progression"><span class="btn-reset-icon" aria-hidden="true">×</span></button>
         <button type="button" id="btn-welcome-help" class="btn btn-welcome-help secondary btn-icon" data-i18n-aria="menu.helpAria" data-i18n-title="menu.helpTitle" aria-label="Comment jouer" title="Aide">?</button>
         <div class="player-bar card" id="player-bar">
@@ -460,17 +475,17 @@
       <div class="game-dialog-sheet card" role="document">
         <h3 id="lang-dialog-title" data-i18n="lang.dialogTitle">Langue</h3>
         <div class="lang-picker" role="listbox" aria-label="Langue">
-          <button type="button" class="lang-picker-option" data-lang="fr" role="option">
-            <span class="lang-picker-code">FR</span>
-            <span class="lang-picker-name" data-i18n="lang.french">Français</span>
-          </button>
-          <button type="button" class="lang-picker-option" data-lang="en" role="option">
+          <button type="button" class="lang-picker-option is-active" data-lang="en" role="option" aria-selected="true">
             <span class="lang-picker-code">EN</span>
             <span class="lang-picker-name" data-i18n="lang.english">English</span>
           </button>
+          <button type="button" class="lang-picker-option" data-lang="fr" role="option">
+            <span class="lang-picker-code">FR</span>
+            <span class="lang-picker-name" data-i18n="lang.french">French</span>
+          </button>
           <button type="button" class="lang-picker-option" data-lang="de" role="option">
             <span class="lang-picker-code">DE</span>
-            <span class="lang-picker-name" data-i18n="lang.german">Deutsch</span>
+            <span class="lang-picker-name" data-i18n="lang.german">German</span>
           </button>
         </div>
         <div class="game-dialog-actions game-dialog-actions--single">

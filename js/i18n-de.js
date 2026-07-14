@@ -13,6 +13,8 @@ export const DE_STRINGS = {
   "profile.titleCreate": "Erstelle dein Profil",
   "profile.titleEdit": "Bearbeite dein Profil",
   "profile.hint": "Nur Spitzname + Symbol (vorgegebene Formen und Farben).",
+  "profile.language": "Sprache",
+  "profile.languageAria": "Sprache wählen",
   "profile.nickname": "Spitzname",
   "profile.placeholder": "z. B. Alex",
   "profile.shape": "Form",

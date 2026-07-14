@@ -4,6 +4,7 @@ import {
   getLang,
   onLangChange,
   applyStaticI18n,
+  updateLangSwitcher,
   t,
 } from "./i18n.js";
 import {
@@ -3994,34 +3995,79 @@ function refreshUiForLang() {
   if (active === "game" && runner) runner.draw();
 }
 
+function refreshLangDomRefs() {
+  el.langDialog = document.getElementById("lang-dialog");
+  el.btnLangToggle = document.getElementById("btn-lang-toggle");
+  el.btnLangClose = document.getElementById("btn-lang-close");
+  return el.langDialog;
+}
+
 function openLangDialog() {
-  if (!el.langDialog) return;
+  const dialog = refreshLangDomRefs();
+  if (!dialog) return;
   updateLangSwitcher();
-  el.langDialog.classList.remove("hidden");
+  dialog.classList.remove("hidden");
   document.body.classList.add("game-dialog-open");
-  el.langDialog.querySelector(".lang-picker-option.is-active")?.focus();
+  dialog.querySelector(".lang-picker-option.is-active")?.focus();
 }
 
 function closeLangDialog() {
-  el.langDialog?.classList.add("hidden");
+  const dialog = refreshLangDomRefs();
+  dialog?.classList.add("hidden");
   document.body.classList.remove("game-dialog-open");
   el.btnLangToggle?.focus();
 }
 
 function initLangDialog() {
-  el.btnLangToggle?.addEventListener("click", openLangDialog);
-  el.btnLangClose?.addEventListener("click", closeLangDialog);
-  el.langDialog?.addEventListener("click", (e) => {
-    if (e.target === el.langDialog) closeLangDialog();
+  refreshLangDomRefs();
+  document.addEventListener(
+    "click",
+    (e) => {
+      const raw = e.target;
+      const target =
+        raw instanceof Element
+          ? raw
+          : raw && raw.parentElement instanceof Element
+            ? raw.parentElement
+            : null;
+      if (!target) return;
+
+      if (target.closest("#btn-lang-toggle")) {
+        e.preventDefault();
+        openLangDialog();
+        return;
+      }
+      if (target.closest("#btn-lang-close")) {
+        closeLangDialog();
+        return;
+      }
+      const dialogOption = target.closest("#lang-dialog .lang-picker-option");
+      if (dialogOption) {
+        setLang(dialogOption.getAttribute("data-lang"));
+        closeLangDialog();
+        return;
+      }
+      const profileOption = target.closest("#profile-lang-picker .lang-picker-option");
+      if (profileOption) {
+        setLang(profileOption.getAttribute("data-lang"));
+      }
+    },
+    true
+  );
+  const dialog = refreshLangDomRefs();
+  dialog?.addEventListener("click", (e) => {
+    if (e.target === dialog) closeLangDialog();
   });
-  el.langDialog
+  dialog
     ?.querySelector(".game-dialog-sheet")
     ?.addEventListener("click", (e) => e.stopPropagation());
-  el.langDialog?.querySelectorAll(".lang-picker-option").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      setLang(btn.getAttribute("data-lang"));
-      closeLangDialog();
-    });
+  el.btnLangToggle?.addEventListener("click", (e) => {
+    e.preventDefault();
+    openLangDialog();
+  });
+  el.btnLangClose?.addEventListener("click", (e) => {
+    e.preventDefault();
+    closeLangDialog();
   });
 }
 
