@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4a4034" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Bank Jump</title>
+  <link rel="icon" href="assets/logo-bank-jump.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/logo-bank-jump.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="is-mobile app-splash-active">
+  <!-- app-splash-start -->
+  <div id="app-splash" class="app-splash" aria-hidden="true">
+    <div class="app-splash-band">
+      <span class="app-splash-line" aria-hidden="true"></span>
+      <div class="app-splash-coin-slot">
+        <div class="app-splash-coin-float">
+          <img src="assets/coin-coffre-or.png" alt="" class="app-splash-coin" width="44" height="44" decoding="async" />
+        </div>
+      </div>
+      <span class="app-splash-line" aria-hidden="true"></span>
+    </div>
+  </div>
+  <!-- app-splash-end -->
+  <div id="app">
+    <header class="header">
+      <img src="assets/logo-bank-jump.png" alt="Bank Jump" class="app-logo" width="240" height="178" decoding="async" />
+    </header>
+
+    <div id="screen-profile" class="screen">
+      <h2 class="screen-title" data-i18n="profile.titleCreate">Créer ton profil</h2>
+      <p class="hint" data-i18n="profile.hint">Pseudo + symbole uniquement (formes et couleurs prédéfinies).</p>
+      <div class="form card profile-form">
+        <label for="profile-name" data-i18n="profile.nickname">Pseudo</label>
+        <input type="text" id="profile-name" maxlength="12" data-i18n-placeholder="profile.placeholder" placeholder="Ex. Arnaud" autocomplete="nickname" />
+        <p class="field-label" data-i18n="profile.shape">Forme</p>
+        <div id="avatar-shape-picker" class="avatar-picker" role="listbox" data-i18n-aria="profile.shapeAria" aria-label="Forme du symbole"></div>
+        <p class="field-label" data-i18n="profile.color">Couleur</p>
+        <div id="avatar-color-picker" class="avatar-picker avatar-picker-colors" role="listbox" data-i18n-aria="profile.colorAria" aria-label="Couleur du symbole"></div>
+        <div class="profile-preview card">
+          <div id="profile-preview-avatar" class="profile-preview-avatar"></div>
+          <p id="profile-preview-name" class="profile-preview-name" data-i18n="profile.defaultName">Joueur</p>
+        </div>
+        <button type="button" id="btn-profile-save" class="btn primary btn-large" data-i18n="profile.save">C'est parti !</button>
+      </div>
+    </div>
+
+    <div id="screen-menu" class="screen">
+      <div class="menu-player-wrap">
+        <button type="button" id="btn-lang-toggle" class="btn btn-lang-toggle secondary btn-icon" aria-label="Langue" title="Langue">FR</button>
+        <button type="button" id="btn-reset-progress" class="btn btn-reset-progress secondary btn-icon" data-i18n-aria="menu.resetAria" data-i18n-title="menu.reset" aria-label="Réinitialiser la progression" title="Réinitialiser la progression"><span class="btn-reset-icon" aria-hidden="true">×</span></button>
+        <button type="button" id="btn-welcome-help" class="btn btn-welcome-help secondary btn-icon" data-i18n-aria="menu.helpAria" data-i18n-title="menu.helpTitle" aria-label="Comment jouer" title="Aide">?</button>
+        <div class="player-bar card" id="player-bar">
+          <div id="menu-player-avatar" class="menu-player-avatar"></div>
+          <div class="menu-player-meta">
+            <span class="label" data-i18n="menu.runner">Coureur</span>
+            <div class="menu-player-name-row">
+              <span id="menu-player-name" class="menu-player-name">—</span>
+              <div id="menu-player-badges" class="menu-player-badges" aria-live="polite"></div>
+            </div>
+            <div class="player-bar-stats">
+              <div class="player-stat">
+                <span class="player-stat-label" data-i18n="menu.bestScore">Meilleur score</span>
+                <strong class="player-stat-value" id="player-stat-best">—</strong>
+              </div>
+              <div class="player-stat">
+                <span class="player-stat-label" data-i18n="menu.bestTrainingScore">Meilleur score entraînement</span>
+                <strong class="player-stat-value" id="player-stat-best-training">—</strong>
+              </div>
+              <div class="player-stat">
+                <span class="player-stat-label" data-i18n="menu.bankRef">Réf. banque</span>
+                <strong class="player-stat-value" id="player-stat-ref">—</strong>
+              </div>
+              <div class="player-stat">
+                <span class="player-stat-label" data-i18n="menu.maxGain">Gain max</span>
+                <strong class="player-stat-value" id="player-stat-gain">—</strong>
+              </div>
+            </div>
+          </div>
+          <button type="button" id="btn-avatar-quick" class="btn secondary btn-icon player-bar-settings" data-i18n-aria="menu.customizeAria" aria-label="Personnalisation">
+            <img src="assets/icon-settings.png" alt="" class="icon-personalize" width="46" height="46" />
+          </button>
+        </div>
+      </div>
+      <div class="menu-top">
+      <div class="coffre card">
+        <div class="coffre-inner">
+          <div class="coffre-content">
+            <span class="coffre-label" data-i18n="menu.coffre">Coffre</span>
+            <div class="coffre-amount coffre-amount--wallet" id="wallet-display"></div>
+          </div>
+          <button type="button" id="btn-go-bank" class="btn secondary btn-icon player-bar-settings coffre-bank-settings" data-i18n-aria="menu.goBankAria" data-i18n-title="menu.goBankTitle" aria-label="Aller à la banque" title="Aller à la banque">
+            <img id="coffre-bank-padlock" class="coffre-bank-padlock" src="assets/padlock-closed.png" alt="" width="16" height="16" decoding="async" hidden />
+            <img src="assets/icon-bank.png" alt="" class="icon-personalize coffre-bank-icon" width="34" height="34" decoding="async" />
+          </button>
+        </div>
+      </div>
+      <div class="level-card card">
+        <p id="level-display" class="level-title">Niv. 1 — Novice</p>
+        <div class="xp-bar" aria-hidden="true"><span id="xp-fill" class="xp-fill"></span></div>
+        <p id="xp-text" class="xp-hint">0 % vers le niveau 2</p>
+      </div>
+      </div>
+      <div id="daily-challenge" class="card daily-challenge" aria-live="polite"></div>
+      <div id="menu-actions" class="actions menu-main">
+        <button type="button" class="btn primary btn-large" data-action="bet">FAIRE UN PARI</button>
+        <button type="button" class="btn secondary" data-action="train">Entrainement gratuit</button>
+        <button type="button" class="btn secondary" id="btn-history">Historique des paris</button>
+      </div>
+      <div id="broke-offer" class="card broke hidden" aria-live="polite"></div>
+    </div>
+
+    <div id="screen-bet" class="screen">
+      <h2 class="screen-title" data-i18n="bet.title">Choisir un pari</h2>
+      <div class="form card">
+        <div class="bet-summary-row">
+          <p class="bet-ref-hint"><span data-i18n="bet.bankRef">Référence de la banque :</span> <strong id="bet-bank-ref">—</strong></p>
+          <p class="bet-current-gold">
+            <span data-i18n="bet.currentGold">Coffre :</span>
+            <strong id="bet-current-gold-value">0</strong>
+          </p>
+        </div>
+        <p class="bet-stakes-label" data-i18n="bet.stakeLabel">Montant à miser</p>
+        <p class="bet-stakes-hint" data-i18n="bet.stakeHint">(débité du coffre si tu perds)</p>
+        <div class="packs-stepper bet-stake-stepper">
+          <button type="button" class="btn secondary" id="btn-stake-down" data-i18n-aria="bet.less" aria-label="Moins">-</button>
+          <input type="number" id="bet-stake" min="10" step="10" value="10" inputmode="numeric" />
+          <button type="button" class="btn secondary" id="btn-stake-up" data-i18n-aria="bet.more" aria-label="Plus">+</button>
+        </div>
+        <p class="bet-offers-label" data-i18n="bet.offersLabel">Offres de la banque</p>
+        <div id="bet-tier-list" class="bet-tier-list" role="radiogroup" aria-label="Offres de la banque"></div>
+        <div class="actions bet-actions">
+          <button type="button" id="btn-bet-confirm" class="btn primary btn-large" data-i18n="bet.confirm">Lancer le pari</button>
+          <button type="button" id="btn-bet-back" class="btn secondary" data-i18n="bet.back">Retour</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="screen-game" class="screen">
+      <div class="hud game-hud">
+        <span class="hud-pill hud-wallet-pill" id="hud-wallet">0</span>
+        <span class="hud-pill score-label">Pts <strong id="hud-score">0</strong></span>
+        <span id="hud-mode" class="mode-tag">—</span>
+        <span id="hud-target" class="target-tag hidden"></span>
+        <button type="button" id="btn-hud-sound" class="hud-sound-btn" aria-pressed="true" data-i18n-aria="hud.soundMute" aria-label="Couper le son" title="Couper le son">
+          <svg class="hud-sound-icon hud-sound-icon--on" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5 6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg class="hud-sound-icon hud-sound-icon--off" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z"/>
+          </svg>
+        </button>
+      </div>
+      <div id="game-stage" class="game-stage">
+        <canvas id="game-canvas" width="800" height="280"></canvas>
+        <div id="run-countdown" class="run-countdown hidden" aria-live="polite" aria-hidden="true"></div>
+      </div>
+      <p class="controls-hint" data-i18n="game.controls">Touche l'écran pour sauter — maintiens pour monter plus haut</p>
+    </div>
+
+    <div id="screen-bank" class="screen">
+      <h2 class="bank-welcome-title" data-i18n="bank.welcome">Bienvenue dans la banque !</h2>
+      <div class="bank-wallet-card card">
+        <div class="bank-wallet-inner">
+          <div class="bank-wallet-content">
+            <span class="bank-wallet-label" data-i18n="bank.walletLabel">Votre or</span>
+            <div class="coffre-amount bank-wallet-amount coffre-amount--wallet" id="bank-wallet-display"></div>
+          </div>
+          <button type="button" id="btn-savings-history" class="btn secondary btn-icon player-bar-settings bank-wallet-settings" data-i18n-aria="bank.historyAria" data-i18n-title="bank.historyTitle" aria-label="Historique des épargnes" title="Historique des épargnes">
+            <img src="assets/icon-history.png" alt="" class="icon-personalize bank-history-icon" width="34" height="34" decoding="async" />
+          </button>
+        </div>
+      </div>
+      <div id="bank-body" class="form card bank-card"></div>
+      <button type="button" id="btn-bank-back" class="btn secondary btn-large" data-i18n="bank.back">Retour au menu</button>
+    </div>
+
+    <div id="screen-savings-history" class="screen">
+      <h2 class="screen-title" data-i18n="savingsHistory.title">Historique des épargnes</h2>
+      <p class="hint" data-i18n="savingsHistory.hint">Les 20 dernières épargnes terminées</p>
+      <div id="savings-history-list" class="history-list savings-history-list"></div>
+      <button type="button" id="btn-savings-history-back" class="btn secondary btn-large" data-i18n="savingsHistory.back">Retour à la banque</button>
+    </div>
+
+    <div id="screen-history" class="screen">
+      <h2 class="screen-title" data-i18n="history.title">Historique des paris</h2>
+      <p class="hint" data-i18n="history.hint">Les 10 dernières parties avec mise</p>
+      <div id="history-list" class="history-list"></div>
+      <button type="button" id="btn-history-back" class="btn secondary btn-large" data-i18n="history.back">Retour au menu</button>
+    </div>
+
+    <div id="screen-leaderboard" class="screen">
+      <h2 class="screen-title" data-i18n="campaign.title">Courses</h2>
+      <div id="campaign-tier-track" class="campaign-tier-track" role="navigation" data-i18n-aria="campaign.tierTrackAria" aria-label="Progression des paliers"></div>
+      <div id="leaderboard-list" class="leaderboard-list campaign-list"></div>
+      <button type="button" id="btn-leaderboard-back" class="btn secondary btn-large" data-i18n="campaign.back">Retour au menu</button>
+    </div>
+
+    <div id="screen-result" class="screen">
+      <h2 id="result-title" class="screen-title" data-i18n="result.titleDefault">Run terminée</h2>
+      <div id="result-body" class="card"></div>
+      <div class="result-actions">
+        <button type="button" id="btn-result-next-course" class="btn primary btn-large hidden" data-i18n="campaign.nextCourseBtn">Course suivante</button>
+        <button type="button" id="btn-result-replay" class="btn primary btn-large hidden" data-i18n="campaign.retryBtn">Rejouer</button>
+        <button type="button" id="btn-result-continue" class="btn primary btn-large" data-i18n="result.continue">Continuer</button>
+      </div>
+    </div>
+
+    <div id="avatar-quick-panel" class="avatar-quick-panel hidden" role="dialog" aria-modal="true" aria-labelledby="avatar-quick-title">
+      <div class="avatar-quick-sheet card" role="document">
+        <div class="avatar-quick-header">
+          <h3 id="avatar-quick-title" data-i18n="customize.title">Personnalisation</h3>
+          <button type="button" id="btn-avatar-quick-close" class="btn secondary btn-compact" data-i18n="customize.close">Fermer</button>
+        </div>
+        <div class="avatar-quick-body">
+        <section class="personalize-section">
+          <h4 class="personalize-heading" data-i18n="customize.runner">Coureur</h4>
+          <p class="field-label" data-i18n="customize.logoShape">Forme du logo</p>
+          <div id="quick-avatar-shape-picker" class="avatar-picker" role="listbox" data-i18n-aria="customize.runnerShapeAria" aria-label="Forme du coureur"></div>
+          <p class="field-label" data-i18n="customize.logoColor">Couleur du logo</p>
+          <div id="quick-avatar-color-picker" class="avatar-picker avatar-picker-colors" role="listbox" data-i18n-aria="customize.runnerColorAria" aria-label="Couleur du coureur"></div>
+          <p class="field-label" data-i18n="customize.trailPremium">Traînée</p>
+          <div id="quick-trail-picker" class="trail-picker-wrap"></div>
+        </section>
+        <section class="personalize-section">
+          <h4 class="personalize-heading" data-i18n="customize.course">Course</h4>
+          <p class="field-label" data-i18n="customize.bgColor">Couleur du fond</p>
+          <div id="quick-game-bg-picker" class="avatar-picker theme-picker-bg" role="listbox" data-i18n-aria="customize.bgAria" aria-label="Fond de la course"></div>
+          <p class="field-label" data-i18n="customize.obstacleColor">Couleur des obstacles</p>
+          <div id="quick-obstacle-color-picker" class="avatar-picker avatar-picker-colors" role="listbox" data-i18n-aria="customize.obstacleAria" aria-label="Couleur des obstacles"></div>
+        </section>
+        <p class="hint avatar-quick-hint" data-i18n="customize.hint">Les changements s'appliquent tout de suite sur le coureur et la course.</p>
+        </div>
+        <div class="avatar-quick-footer">
+          <button
+            type="button"
+            id="btn-avatar-quick-close-bottom"
+            class="btn secondary btn-large"
+            data-i18n="customize.close"
+          >
+            Fermer
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="welcome-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="welcome-dialog-title">
+      <div class="game-dialog-sheet card welcome-dialog-sheet" role="document">
+        <h3 id="welcome-dialog-title" data-i18n="welcome.title">La Banque vous souhaite la bienvenue dans BANK JUMP !</h3>
+        <div class="welcome-tabs" role="tablist" aria-label="Aide">
+          <button type="button" id="welcome-tab-bank" class="welcome-tab" role="tab" aria-selected="true" aria-controls="welcome-panel-bank" data-i18n="welcome.tabBank">Banque &amp; paris</button>
+          <button type="button" id="welcome-tab-track" class="welcome-tab" role="tab" aria-selected="false" aria-controls="welcome-panel-track" data-i18n="welcome.tabTrack">Sur la piste</button>
+        </div>
+        <div class="welcome-dialog-body">
+          <div id="welcome-panel-bank" class="welcome-panel" role="tabpanel" aria-labelledby="welcome-tab-bank">
+            <p class="welcome-intro" data-i18n="welcome.intro">
+              Gagne de l'or en pariant contre la Banque, en terminant les Courses ou le défi du jour. L'épargne fait aussi fructifier ton coffre !
+            </p>
+            <p class="welcome-heading" data-i18n="welcome.heading">Comment jouer</p>
+            <ul class="welcome-list" data-i18n-html="welcome.listHtml">
+              <li><strong>Entraînement gratuit</strong> — tu t'échauffes sans miser.</li>
+            </ul>
+            <p class="welcome-note" data-i18n="welcome.note">Pas d'argent réel — que du skill, des pièces fictives et un peu de fierté.</p>
+            <button type="button" id="btn-welcome-privacy" class="welcome-privacy-link" data-i18n="welcome.privacyLink">Politique de confidentialité</button>
+          </div>
+          <div id="welcome-panel-track" class="welcome-panel hidden" role="tabpanel" aria-labelledby="welcome-tab-track" hidden>
+            <p class="welcome-intro" data-i18n="welcome.trackIntro">Pendant la course, voici ce que tu croises sur la piste :</p>
+            <ul class="welcome-rules-list">
+              <li class="welcome-rule-item">
+                <img src="assets/help-bubble-yellow.svg" alt="" class="welcome-rule-icon" width="48" height="48" decoding="async" />
+                <div>
+                  <strong data-i18n="welcome.rule.bubbleYellowTitle">Bulle jaune (+)</strong>
+                  <p data-i18n="welcome.rule.bubbleYellowDesc">Bonus immédiat : +35 points.</p>
+                </div>
+              </li>
+              <li class="welcome-rule-item">
+                <img src="assets/help-bubble-blue.svg" alt="" class="welcome-rule-icon" width="48" height="48" decoding="async" />
+                <div>
+                  <strong data-i18n="welcome.rule.bubbleBlueTitle">Bulle bleue (⚡)</strong>
+                  <p data-i18n="welcome.rule.bubbleBlueDesc">Elle te ralentit un moment — utile pour reprendre le contrôle, pas pour accélérer.</p>
+                </div>
+              </li>
+              <li class="welcome-rule-item">
+                <img src="assets/help-cloud.svg" alt="" class="welcome-rule-icon" width="48" height="48" decoding="async" />
+                <div>
+                  <strong data-i18n="welcome.rule.cloudTitle">Nuage</strong>
+                  <p data-i18n="welcome.rule.cloudDesc">Rare. Saute dessus quand tu le croises : il te transporte un moment, puis disparaît. Tu peux aussi sauter pour t'en détacher.</p>
+                </div>
+              </li>
+              <li class="welcome-rule-item">
+                <img src="assets/help-portal.svg" alt="" class="welcome-rule-icon" width="48" height="48" decoding="async" />
+                <div>
+                  <strong data-i18n="welcome.rule.portalTitle">Portail bleu</strong>
+                  <p data-i18n="welcome.rule.portalDesc">Rare et en hauteur. Tu changes d'univers et rejoins un autre coureur qui te servira de seconde vie.</p>
+                </div>
+              </li>
+              <li class="welcome-rule-item">
+                <img src="assets/help-bank-wheel.svg" alt="" class="welcome-rule-icon" width="48" height="48" decoding="async" />
+                <div>
+                  <strong data-i18n="welcome.rule.wheelTitle">Roue de la banque</strong>
+                  <p data-i18n="welcome.rule.wheelDesc">Touche-la au début de la course afin de définir un bonus ou un malus sur cette course uniquement.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-welcome-ok" class="btn primary">Commencer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="privacy-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="privacy-dialog-title">
+      <div class="game-dialog-sheet card welcome-dialog-sheet privacy-dialog-sheet" role="document">
+        <h3 id="privacy-dialog-title" data-i18n="privacy.title">Politique de confidentialité</h3>
+        <div class="privacy-dialog-body welcome-dialog-body" data-i18n-html="privacy.bodyHtml"></div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-privacy-close" class="btn primary" data-i18n="privacy.close">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="daily-reward-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="daily-reward-title">
+      <div class="game-dialog-sheet card game-dialog-sheet--celebrate" role="document">
+        <h3 id="daily-reward-title" data-i18n="dailyReward.title">Félicitations !</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="dailyReward.lead">Vous avez gagné</p>
+        <p class="daily-reward-dialog-value" id="daily-reward-amount">+10 🪙</p>
+        <p class="hint daily-reward-dialog-hint" data-i18n="dailyReward.hint">La récompense sera ajoutée à votre portefeuille.</p>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-daily-reward-ok" class="btn primary" data-i18n="dailyReward.continue">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-open-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bank-open-dialog-title">
+      <div class="game-dialog-sheet card welcome-dialog-sheet" role="document">
+        <h3 id="bank-open-dialog-title" data-i18n="bank.openDialogTitle">La banque vous félicite !</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="bank.openDialogLead">Vous avez ouvert un coffre d'épargne !</p>
+        <div class="welcome-dialog-body">
+          <p class="welcome-heading" data-i18n="bank.openDialogRulesTitle">Comment ça marche</p>
+          <ul class="welcome-list" data-i18n-html="bank.openDialogRulesHtml">
+            <li>Dépose par tranches de <strong>20 🪙</strong> (max 1 000 🪙).</li>
+          </ul>
+        </div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-bank-open-ok" class="btn primary" data-i18n="bank.openDialogOk">Compris !</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-bonus-open-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bank-bonus-open-dialog-title">
+      <div class="game-dialog-sheet card welcome-dialog-sheet game-dialog-sheet--celebrate" role="document">
+        <h3 id="bank-bonus-open-dialog-title" data-i18n="bank.bonusOpenDialogTitle">2e coffre débloqué !</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="bank.bonusOpenDialogLead">Ton compte épargne bonus est prêt — un second coffre, indépendant du premier.</p>
+        <div class="welcome-dialog-body">
+          <p class="welcome-heading" data-i18n="bank.bonusOpenDialogRulesTitle">2e compte épargne</p>
+          <ul class="welcome-list" data-i18n-html="bank.bonusOpenDialogRulesHtml">
+            <li><strong>Coffre séparé</strong> — dépôts, durées et intérêts indépendants du premier.</li>
+          </ul>
+        </div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-bank-bonus-open-ok" class="btn primary" data-i18n="bank.bonusOpenDialogOk">Compris !</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="crazy-bet-unlock-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="crazy-bet-unlock-dialog-title">
+      <div class="game-dialog-sheet card welcome-dialog-sheet game-dialog-sheet--celebrate" role="document">
+        <h3 id="crazy-bet-unlock-dialog-title" data-i18n="bet.crazyUnlockTitle">La banque vous fait confiance</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="bet.crazyUnlockLead">Vous avez vaincu le boss ! La banque estime que vous pouvez tenter des paris Fou.</p>
+        <div class="welcome-dialog-body">
+          <p class="welcome-heading" data-i18n="bet.crazyUnlockRulesTitle">Pari Fou débloqué</p>
+          <ul class="welcome-list" data-i18n-html="bet.crazyUnlockRulesHtml">
+            <li><strong>Objectif plus élevé</strong> — la banque fixe une cible bien au-dessus de la référence.</li>
+          </ul>
+        </div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-crazy-bet-unlock-ok" class="btn primary" data-i18n="bet.crazyUnlockOk">Compris !</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-deposit-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bank-deposit-dialog-title">
+      <div class="game-dialog-sheet card game-dialog-sheet--celebrate" role="document">
+        <h3 id="bank-deposit-dialog-title" data-i18n="bank.depositDialogTitle">Coffre verrouillé !</h3>
+        <p class="daily-reward-dialog-value" id="bank-deposit-dialog-message">Coffre verrouillé : 200 🪙 pour 2 jours.</p>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-bank-deposit-ok" class="btn primary" data-i18n="bank.depositDialogOk">Compris !</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-claim-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bank-claim-dialog-title">
+      <div class="game-dialog-sheet card game-dialog-sheet--celebrate" role="document">
+        <h3 id="bank-claim-dialog-title" data-i18n="bank.claimDialogTitle">Coffre récupéré !</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="bank.claimDialogLead">Votre épargne est arrivée à terme.</p>
+        <p class="daily-reward-dialog-value" id="bank-claim-dialog-message">Tu récupères 0 🪙 (+0 🪙 d'intérêt).</p>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-bank-claim-ok" class="btn primary" data-i18n="bank.claimDialogOk">Super !</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bank-wheel-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bank-wheel-dialog-title">
+      <div class="game-dialog-sheet card game-dialog-sheet--celebrate" role="document">
+        <h3 id="bank-wheel-dialog-title" data-i18n="bankWheel.title">Roue de la banque</h3>
+        <div class="bank-wheel-stage">
+          <div class="bank-wheel-pointer" aria-hidden="true"></div>
+          <div id="bank-wheel-spinner" class="bank-wheel-spinner" aria-hidden="true"></div>
+        </div>
+        <p id="bank-wheel-result" class="bank-wheel-result hidden" aria-live="polite"></p>
+        <div class="game-dialog-actions">
+          <button type="button" id="btn-bank-wheel-spin" class="btn primary" data-i18n="bankWheel.spin">Faire tourner</button>
+          <button type="button" id="btn-bank-wheel-continue" class="btn secondary" data-i18n="bankWheel.continue">Continuer la run</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bet-cashout-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bet-cashout-dialog-title">
+      <div class="game-dialog-sheet card game-dialog-sheet--celebrate" role="document">
+        <h3 id="bet-cashout-dialog-title" data-i18n="betCashout.title">Bravo !</h3>
+        <p class="daily-reward-dialog-lead" data-i18n="betCashout.lead">Tu as gagné ton pari !</p>
+        <p class="daily-reward-dialog-value" id="bet-cashout-profit"></p>
+        <div id="bet-cashout-challenge" class="bet-cashout-challenge"></div>
+        <p class="hint" id="bet-cashout-score"></p>
+        <div class="game-dialog-actions">
+          <button type="button" id="btn-bet-cashout-stop" class="btn primary" data-i18n="betCashout.stop">Encaisser</button>
+          <button type="button" id="btn-bet-cashout-continue" class="btn secondary" data-i18n="betCashout.continue">Continuer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bg-premium-level-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bg-premium-level-dialog-title">
+      <div class="game-dialog-sheet card" role="document">
+        <h3 id="bg-premium-level-dialog-title" data-i18n="bgPremium.levelTitle">Niveau insuffisant</h3>
+        <p class="game-dialog-lead" id="bg-premium-level-message">Il faut être au minimum niveau 4 pour acheter les fonds décorés.</p>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-bg-premium-level-ok" class="btn primary" data-i18n="bgPremium.ok">Compris</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bg-premium-buy-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="bg-premium-buy-dialog-title">
+      <div class="game-dialog-sheet card" role="document">
+        <h3 id="bg-premium-buy-dialog-title" data-i18n="bgPremium.buyTitle">Acheter ce fond ?</h3>
+        <p class="game-dialog-lead" id="bg-premium-buy-message">Ce fond coûte 40 🪙.</p>
+        <div class="game-dialog-actions">
+          <button type="button" id="btn-bg-premium-buy-cancel" class="btn secondary" data-i18n="bgPremium.buyCancel">Annuler</button>
+          <button type="button" id="btn-bg-premium-buy-confirm" class="btn primary" data-i18n="bgPremium.buyConfirm">Acheter</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="lang-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="lang-dialog-title">
+      <div class="game-dialog-sheet card" role="document">
+        <h3 id="lang-dialog-title" data-i18n="lang.dialogTitle">Langue</h3>
+        <div class="lang-picker" role="listbox" aria-label="Langue">
+          <button type="button" class="lang-picker-option" data-lang="fr" role="option">
+            <span class="lang-picker-code">FR</span>
+            <span class="lang-picker-name" data-i18n="lang.french">Français</span>
+          </button>
+          <button type="button" class="lang-picker-option" data-lang="en" role="option">
+            <span class="lang-picker-code">EN</span>
+            <span class="lang-picker-name" data-i18n="lang.english">English</span>
+          </button>
+          <button type="button" class="lang-picker-option" data-lang="de" role="option">
+            <span class="lang-picker-code">DE</span>
+            <span class="lang-picker-name" data-i18n="lang.german">Deutsch</span>
+          </button>
+        </div>
+        <div class="game-dialog-actions game-dialog-actions--single">
+          <button type="button" id="btn-lang-close" class="btn secondary" data-i18n="lang.close">Fermer</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="reset-confirm-dialog" class="game-dialog hidden" role="dialog" aria-modal="true" aria-labelledby="reset-confirm-title">
+      <div class="game-dialog-sheet card" role="document">
+        <h3 id="reset-confirm-title" data-i18n="reset.title">Réinitialiser la progression ?</h3>
+        <p class="game-dialog-lead" data-i18n-html="reset.lead">Cette action est <strong>irréversible</strong> sur cet appareil.</p>
+        <ul class="reset-confirm-list">
+          <li data-reset-coins-line>Ton portefeuille repasse à <strong>20</strong> pièces d'or</li>
+          <li data-i18n="reset.progress">Niveau, XP et statistiques de progression sont remis à zéro</li>
+          <li data-i18n="reset.history">Historique des paris, référence banque et meilleurs scores sont effacés</li>
+          <li data-i18n="reset.leaderboard">Le classement local est effacé</li>
+          <li data-i18n="reset.savings">Compte épargne et coffre en cours sont réinitialisés</li>
+          <li data-i18n="reset.notifications">Les notifications d'épargne planifiées sont annulées</li>
+          <li data-i18n="reset.profile">Ton nom, avatar et couleurs de course devront être reconfigurés</li>
+        </ul>
+        <p class="hint reset-confirm-hint" data-i18n="reset.hint">Tu ne pourras pas annuler après confirmation.</p>
+        <div class="game-dialog-actions">
+          <button type="button" id="btn-reset-cancel" class="btn secondary" data-i18n="reset.cancel">Annuler</button>
+          <button type="button" id="btn-reset-confirm" class="btn danger" data-i18n="reset.confirm">Réinitialiser</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    if (location.protocol === "file:") {
+      document.body.insertAdjacentHTML(
+        "afterbegin",
+        '<div class="card" style="max-width:520px;margin:1rem auto;padding:1rem;border:2px solid #eb4d4b;background:#3a2220">' +
+          "<p><strong>Mauvaise methode</strong></p>" +
+          "<p>Double-clique sur <strong>Lancer le jeu.bat</strong> ou sur <strong>JOUER.html</strong> dans ce dossier.</p>" +
+          "<p>N'ouvre pas <strong>index.html</strong> directement : il faut la version reconstruite <strong>JOUER.html</strong>.</p>" +
+        "</div>"
+      );
+    }
+  </script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
